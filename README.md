@@ -1,27 +1,24 @@
 # Shopify OAuth Helper
 
-A small local tool to generate Shopify API access tokens via OAuth. Input your app credentials, authorize through Shopify, and get a ready-to-copy `.env` block.
+Generate Shopify API access tokens via OAuth. Input your app credentials, authorize, and get a `.env`-ready output with one click.
 
-## Setup
+## Prerequisites
 
 1. Go to your [Shopify Partners dashboard](https://partners.shopify.com)
-2. Click on your app → **App setup** (or Configuration)
-3. Under **Allowed redirection URL(s)**, add:
-   ```
-   http://localhost:3456/callback
-   ```
+2. Select your app → **App setup** (or Configuration)
+3. Add `http://localhost:3456/callback` to **Allowed redirection URL(s)**
 4. Save
 
-## Run
+## Usage
 
 ```bash
 npm install
 npm start
 ```
 
-Open [http://localhost:3456](http://localhost:3456) and fill in your shop domain, client ID, client secret, and scopes.
+Open [http://localhost:3456](http://localhost:3456), enter your shop domain and app credentials, then click **Start OAuth**.
 
-After authorizing, you'll get output like:
+After authorizing, you'll get a copyable `.env` block:
 
 ```
 SHOPIFY_SHOP=yourstore.myshopify.com
@@ -31,4 +28,4 @@ SHOPIFY_ACCESS_TOKEN=shpat_xxxxx
 SHOPIFY_SCOPES=read_products,write_products
 ```
 
-Copy it straight into your `.env` file.
+Scopes are optional — leave blank to use whatever your app is configured for in the Partners dashboard.
