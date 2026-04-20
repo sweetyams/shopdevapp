@@ -24,8 +24,8 @@ app.get('/', (req, res) => res.send(`
     <input name="clientId" style="width:350px" required><br><br>
     <label>Client Secret:</label><br>
     <input name="clientSecret" type="password" style="width:350px" required><br><br>
-    <label>Scopes (comma-separated):</label><br>
-    <input name="scopes" value="read_products,write_products" style="width:350px"><br><br>
+    <label>Scopes (optional, comma-separated):</label><br>
+    <input name="scopes" placeholder="e.g. read_products,write_products" style="width:350px"><br><br>
     <button type="submit">Start OAuth</button>
   </form>
 `));
@@ -38,7 +38,8 @@ app.post('/start', (req, res) => {
   const nonce = crypto.randomBytes(16).toString('hex');
   config = { shop, clientId, clientSecret, scopes, nonce };
   const redirect = `http://localhost:3456/callback`;
-  const url = `https://${shop}/admin/oauth/authorize?client_id=${clientId}&scope=${scopes}&redirect_uri=${encodeURIComponent(redirect)}&state=${nonce}`;
+  let url = `https://${shop}/admin/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirect)}&state=${nonce}`;
+  if (scopes) url += `&scope=${scopes}`;
   res.redirect(url);
 });
 
